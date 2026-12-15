@@ -1,0 +1,1096 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    font-family: 'Inter', sans-serif
+}
+
+main {
+    background-color: rgb(255, 220, 228);
+  background-image: radial-gradient(
+    rgba(230, 64, 114, 0.16) 1.6px,
+    transparent 1.7px
+  );
+  background-size: 28px 28px;
+  background-position: 0 0;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0
+}
+
+button,
+input {
+    font-family: inherit
+}
+
+button {
+    cursor: pointer;
+    border: 0
+}
+
+.topbar {
+    height: 68px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .78);
+    border-bottom: 1px solid rgba(241, 177, 199, .25);
+    z-index: 20
+}
+
+.header-btn {
+    position: absolute;
+    top: 15px;
+    height: 38px;
+    border-radius: 14px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800
+}
+
+.back {
+    left: 16px;
+    background: #fff0f4;
+    color: #f44779
+}
+
+.create {
+    right: 16px;
+    background: #ef4474;
+    color: white
+}
+
+.brand {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    line-height: 1
+}
+
+.brand strong {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    color: #4b304b
+}
+
+.brand span {
+    font-size: 12px;
+    color: #ed88a2;
+    margin-top: 5px
+}
+
+.hero {
+    inset: 0px;
+    z-index: 0;
+    pointer-events: none;
+    background-size: 26px 26px, 26px 26px;
+    background-position: 0px 0px, 13px 13px;
+    mask-image: radial-gradient(at 50% 40%, rgb(0, 0, 0) 60%, transparent 100%);
+    height: 100dvh;
+    overflow: hidden scroll;
+    color: rgb(58, 34, 51);
+    transition: background-color 0.8s;
+    position: relative;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.hero.tinysecret,
+.hero.bribecard,
+.hero.lettercard,
+.hero.memorycard,
+.hero.forgivecard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero:before,
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: .22
+}
+
+.hero:before {
+    background: #ffc7dc;
+    left: -270px;
+    top: -180px
+}
+
+.hero:after {
+    background: #ffd3e2;
+    right: -260px;
+    top: -250px
+}
+
+.hero-inner {
+    position: absolute;
+    left: 50%;
+    top: 156px;
+    transform: translateX(-50%);
+    width: 800px;
+    text-align: center;
+    animation: heroEnter .75s cubic-bezier(.22, .9, .32, 1) both
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: white;
+    border: 1px solid #ffe1ec;
+    color: #f05c82;
+    font-size: 13px;
+    font-weight: 800
+}
+
+.hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 58px;
+    line-height: 1.1;
+    margin: 20px 0 10px;
+    color: #493045;
+    letter-spacing: -1.5px
+}
+
+.hero h1 span {
+    font-family: sans-serif;
+    font-size: 52px
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.32;
+    margin: 0;
+    color: #9a7188
+}
+
+.hero.angercard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.begin {
+    margin-top: 30px;
+    height: 52px;
+    border-radius: 18px;
+    padding: 0 28px;
+    background: linear-gradient(90deg, #f08caf, #ec3f72);
+    color: white;
+    font-weight: 900;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    box-shadow: 0 10px 22px rgba(239, 68, 116, .16)
+}
+
+.music {
+    position: absolute;
+    right: 16px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #ffd9e5;
+    color: #ef4777;
+    display: grid;
+    place-items: center;
+    z-index: 3
+}
+
+.music-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #58c98b;
+    right: 5px;
+    top: 5px
+}
+
+.dashboard {
+    position: relative;
+    padding: 56px 0 80px;
+    background: linear-gradient(135deg, #fff5e5, #fff2f5 55%, #ffeaf2);
+    min-height: 1500px
+}
+
+.dashboard>.card {
+    margin-left: auto;
+    margin-right: auto
+}
+
+.card {
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 20px 45px rgba(218, 128, 153, .09);
+    border-radius: 28px;
+    animation: cardEnter .7s ease-out both
+}
+
+.float {
+    position: absolute;
+    font-size: 23px
+}
+
+.flower1 {
+    right: 1%;
+    top: 1%;
+}
+
+.heart1 {
+    left: 1%;
+    bottom: 1%;
+}
+
+.anger-card {
+    width: min(760px, calc(100% - 40px));
+    height: 202px;
+    padding: 25px 28px;
+    position: relative;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.card-head>div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Fredoka';
+    font-size: 17px;
+    color: #5d4052
+}
+
+.card-head>div svg:last-child {
+    color: #ffca36
+}
+
+.card-head b {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: #fff2d8;
+    color: #a87532;
+    font-size: 13px
+}
+
+.anger-card input {
+    width: 100%;
+    height: 8px;
+    margin: 26px 0 7px;
+    appearance: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #66bc84 0%, #83c7a0 40%, #ffc4b5 55%, #ed6c80 var(--value), #f1edf0 var(--value));
+    outline: none
+}
+
+.anger-card input::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid #ef627f;
+    box-shadow: 0 2px 7px #dbaeb9
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800
+}
+
+.range-labels span:first-child {
+    color: #71a88c
+}
+
+.range-labels span:last-child {
+    color: #e66e7c
+}
+
+.anger-card p {
+    text-align: center;
+    margin: 22px 0 0;
+    font-size: 13px;
+    color: #9a7d8d
+}
+
+.scratch-card {
+    width: min(760px, calc(100% - 40px));
+    height: 260px;
+    margin-top: 28px !important;
+    padding: 22px 26px
+}
+
+.scratch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.scratch-head strong {
+    font-family: 'Fredoka';
+    color: #5c4053;
+    font-size: 17px
+}
+
+.scratch-head span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #b84b72;
+    font-size: 12px;
+    font-weight: 800
+}
+
+.scratch-box {
+    height: 150px;
+    margin-top: 13px;
+    border-radius: 18px;
+    background: #f9a7b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 70px
+}
+
+.secret-heart {
+    position: absolute;
+    font-size: 40px
+}
+
+.scratch-box p {
+    font-family: 'Fredoka';
+    font-size: 14px;
+    color: #7b4f62;
+    max-width: 510px;
+    line-height: 1.45
+}
+
+.scratch-note {
+    text-align: center;
+    font-size: 11px;
+    color: #ac91a1;
+    margin: 10px
+}
+
+.bribe {
+    width: min(760px, calc(100% - 40px));
+    min-height: 315px;
+    margin-top: 28px !important;
+    padding: 24px 28px;
+    display: flex
+}
+
+.bribe-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #fff0c9;
+    display: grid;
+    place-items: center;
+    font-size: 31px;
+    flex: none
+}
+
+.bribe-content {
+    flex: 1;
+    padding-left: 16px
+}
+
+.bribe-title h3 {
+    font-family: 'Fredoka';
+    font-size: 17px;
+    margin: 2px 0 3px
+}
+
+.bribe-title p {
+    font-size: 12px;
+    margin: 0 0 15px;
+    color: #a18495
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px
+}
+
+.promise {
+    height: 48px;
+    border: 1px solid #f3dfe6;
+    border-radius: 13px;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #684e61
+}
+
+.promise input {
+    display: none
+}
+
+.promise.checked {
+    background: #fff1f5;
+    border-color: #ef91aa
+}
+
+.promise .emoji {
+    font-size: 17px
+}
+
+.lock {
+    height: 40px;
+    margin: 16px auto 0;
+    padding: 0 15px;
+    border-radius: 12px;
+    background: #f8edf1;
+    color: #cf5c7c;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 900
+}
+
+.lock svg {
+    color: #ce5475
+}
+
+.letter {
+    width: min(760px, calc(100% - 40px));
+    height: 260px;
+    margin-top: 28px !important;
+    position: relative;
+    padding: 35px 66px
+}
+
+.paper {
+    height: 190px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(220, 171, 183, .12);
+    padding: 25px 55px;
+    text-align: center
+}
+
+.stamp {
+    position: absolute;
+    top: -12px;
+    right: 90px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #ffe8ef;
+    border: 5px solid #fff;
+    display: grid;
+    place-items: center
+}
+
+.paper h2 {
+    font-family: 'Fredoka';
+    font-size: 23px;
+    margin: 0 0 12px
+}
+
+.paper p {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0;
+    color: #806777
+}
+
+.paper strong {
+    display: block;
+    margin-top: 10px;
+    color: #e66a8d;
+    font-family: 'Fredoka';
+    font-size: 13px
+}
+
+.letter-heart {
+    position: absolute;
+    left: -30px;
+    top: -17px
+}
+
+.letter-flower {
+    position: absolute;
+    right: -20px;
+    top: 20px
+}
+
+.letter-pink {
+    position: absolute;
+    right: -30px;
+    bottom: 15px
+}
+
+.memory {
+    width: min(760px, calc(100% - 40px));
+    height: 260px;
+    margin-top: 28px !important;
+    padding: 28px 38px;
+    position: relative
+}
+
+.memory h2 {
+    text-align: center;
+    font-family: 'Fredoka';
+    font-size: 22px;
+    margin: 0 0 16px
+}
+
+.mem-flower {
+    position: absolute;
+    left: -25px;
+    top: -15px
+}
+
+.mem-spark {
+    position: absolute;
+    right: -15px;
+    bottom: -10px
+}
+
+.chapters {
+    display: grid;
+    gap: 8px
+}
+
+.chapter {
+    height: 54px;
+    border: 1px solid #f4e2e7;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 12px;
+    background: white
+}
+
+.chapter>b {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff1d8;
+    display: grid;
+    place-items: center
+}
+
+.chapter strong {
+    font-family: 'Fredoka';
+    font-size: 13px;
+    color: #654558
+}
+
+.chapter p {
+    font-size: 11px;
+    color: #9a8290;
+    margin: 2px 0 0
+}
+
+.forgive {
+    width: min(760px, calc(100% - 40px));
+    height: 220px;
+    margin-top: 28px !important;
+    position: relative;
+    text-align: center;
+    padding-top: 38px
+}
+
+.forgive-face {
+    font-size: 27px
+}
+
+.forgive h2 {
+    font-family: 'Fredoka';
+    font-size: 24px;
+    margin: 7px 0 3px
+}
+
+.forgive p {
+    font-size: 12px;
+    color: #9a7d8d;
+    margin: 0
+}
+
+.action-row {
+    height: 65px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px
+}
+
+.yes {
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #f68aaa, #ec3e72);
+    color: white;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.no {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 13px;
+    background: #fff0f4;
+    color: #d35b7a;
+    font-weight: 900;
+    transition: transform .25s
+}
+
+.f-heart {
+    position: absolute;
+    left: -20px;
+    top: -16px
+}
+
+.f-flower {
+    position: absolute;
+    right: -25px;
+    top: 10px
+}
+
+.f-spark {
+    position: absolute;
+    right: -20px;
+    bottom: -12px
+}
+
+/* Reference section geometry */
+@media(min-width:701px) {
+    .dashboard {
+        min-height: 4500px;
+        padding: 0 !important;
+        background: linear-gradient(135deg, #fff9ec, #fff3f6 55%, #ffeaf2)
+    }
+
+    .dashboard>.card {
+        width: 896px
+    }
+
+    .dashboard {
+        overflow: hidden
+    }
+
+    .anger-card {
+        height: 370px !important;
+        padding: 57px 56px !important;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 34px
+    }
+
+    .anger-art {
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+
+    .anger-content {
+        padding: 20px 0 0
+    }
+
+    .anger-card .card-head {
+        margin-bottom: 13px
+    }
+
+    .anger-card input {
+        margin: 22px 0 11px
+    }
+
+    .anger-card p {
+        margin-top: 25px;
+        font-size: 15px
+    }
+
+    .bear-face {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: #f6d8d7;
+        position: relative
+    }
+
+    .bear-face:before {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #c98c65;
+        left: 20px;
+        top: 25px
+    }
+
+    .bear-ear {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border: 10px solid #c98c65;
+        border-radius: 50%;
+        background: #f6d8d7;
+        top: 12px;
+        z-index: 2
+    }
+
+    .bear-ear.left {
+        left: 8px
+    }
+
+    .bear-ear.right {
+        right: 8px
+    }
+
+    .bear-eye {
+        position: absolute;
+        width: 12px;
+        height: 18px;
+        border-radius: 50%;
+        border: 3px solid #493045;
+        border-bottom: 0;
+        top: 73px;
+        z-index: 3
+    }
+
+    .left-eye {
+        left: 56px
+    }
+
+    .right-eye {
+        right: 56px
+    }
+
+    .bear-nose {
+        position: absolute;
+        width: 10px;
+        height: 8px;
+        border-radius: 50%;
+        background: #493045;
+        left: 80px;
+        top: 98px;
+        z-index: 3
+    }
+
+    .bear-mouth {
+        position: absolute;
+        width: 32px;
+        height: 18px;
+        border-bottom: 3px solid #493045;
+        border-radius: 50%;
+        left: 69px;
+        top: 112px;
+        z-index: 3
+    }
+
+    .scratch-card {
+        height: 452px !important;
+        margin-top: 161px !important;
+        padding: 38px 56px !important
+    }
+
+    .bribe {
+        height: 636px !important;
+        margin-top: 116px !important;
+        padding: 56px !important
+    }
+
+    .letter {
+        height: 461px !important;
+        margin-top: 155px !important
+    }
+
+    .memory {
+        height: 461px !important;
+        margin-top: 155px !important
+    }
+
+    .forgive {
+        height: 498px !important;
+        margin-top: 137px !important
+    }
+
+    .side-nav {
+        position: absolute;
+        top: 300px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: white;
+        color: #e9a0b4;
+        box-shadow: 0 6px 18px rgba(180, 120, 140, .12);
+        font-size: 30px;
+        line-height: 38px;
+        z-index: 5
+    }
+
+    .left-nav {
+        left: 16px
+    }
+
+    .right-nav {
+        right: 16px
+    }
+}
+
+@media(min-width:1600px) {
+    .hero-inner {
+        top: 341px
+    }
+
+    .hero-inner .eyebrow {
+        height: 34px
+    }
+
+    .hero-inner h1 {
+        margin: 16px 0 12px
+    }
+
+    .hero-inner p {
+        line-height: 28px
+    }
+
+    .hero-inner .begin {
+        margin-top: 28px
+    }
+}
+
+@media(max-width:700px) {
+    .topbar {
+        height: 64px
+    }
+
+    .header-btn {
+        height: 36px;
+        top: 14px;
+        padding: 0 11px
+    }
+
+    .back {
+        left: 10px
+    }
+
+    .create {
+        right: 10px
+    }
+
+    .brand strong {
+        font-size: 16px
+    }
+
+    .brand span {
+        font-size: 10px
+    }
+
+    .hero {
+        height: 520px
+    }
+
+    .hero-inner {
+        width: 326px;
+        top: 125px
+    }
+
+    .eyebrow {
+        height: 32px;
+        font-size: 12px
+    }
+
+    .hero h1 {
+        font-size: 37px;
+        line-height: 1.08;
+        margin: 18px auto 12px
+    }
+
+    .hero h1 span {
+        font-size: 38px
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.45
+    }
+
+    .hero p br {
+        display: none
+    }
+
+    .begin {
+        height: 50px;
+        font-size: 14px;
+        margin-top: 55px
+    }
+
+    .dashboard {
+        padding-top: 38px
+    }
+
+    .anger-card,
+    .scratch-card,
+    .bribe,
+    .letter,
+    .memory,
+    .forgive {
+        width: calc(100% - 28px)
+    }
+
+    .anger-card {
+        height: 190px;
+        padding: 22px 18px
+    }
+
+    .scratch-card {
+        height: 250px;
+        padding: 18px
+    }
+
+    .scratch-box {
+        padding: 20px 28px
+    }
+
+    .bribe {
+        padding: 18px;
+        min-height: 430px
+    }
+
+    .bribe-icon {
+        width: 55px;
+        height: 55px
+    }
+
+    .bribe-content {
+        padding-left: 10px
+    }
+
+    .promise-grid {
+        grid-template-columns: 1fr
+    }
+
+    .promise {
+        height: 43px
+    }
+
+    .letter {
+        height: 300px;
+        padding: 25px 18px
+    }
+
+    .paper {
+        height: 250px;
+        padding: 28px 20px
+    }
+
+    .stamp {
+        right: 35px
+    }
+
+    .memory {
+        height: 330px;
+        padding: 28px 18px
+    }
+
+    .chapter {
+        height: 74px
+    }
+
+    .chapter p {
+        line-height: 1.35
+    }
+
+    .forgive {
+        height: 240px
+    }
+
+    .flower1 {
+        left: 7%
+    }
+
+    .heart1 {
+        right: 7%
+    }
+}
+
+@media(max-width:700px) {
+    .hero-inner {
+        width: 326px
+    }
+
+    .hero h1 {
+        margin: 97px auto 12px;
+        font-size: 36px;
+        line-height: 45px
+    }
+
+    .hero h1 span {
+        font-size: 36px
+    }
+
+    .hero p {
+        line-height: 24px
+    }
+
+    .begin {
+        margin-top: 28px
+    }
+
+    .anger-art {
+        display: none
+    }
+
+    .anger-card {
+        display: block
+    }
+
+    .side-nav {
+        display: none
+    }
+}
+
+@media(min-width:701px) and (max-width:1599px) {
+    .hero {
+        height: calc(100vh - 68px)
+    }
+}

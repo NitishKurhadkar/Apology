@@ -1,0 +1,191 @@
+
+@font-face {
+  font-family: fredoka;
+  src: url(/fonts/fredoka_400_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: fredoka;
+  src: url(/fonts/fredoka_500_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: fredoka;
+  src: url(/fonts/fredoka_600_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: fredoka;
+  src: url(/fonts/fredoka_700_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'fredoka Fallback';
+  src: local(Arial);
+  ascent-override: 95.1%;
+  descent-override: 23.04%;
+  line-gap-override: 0%;
+  size-adjust: 102.42%;
+}
+
+@font-face {
+  font-family: inter;
+  src: url(/fonts/inter_400_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter;
+  src: url(/fonts/inter_500_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter;
+  src: url(/fonts/inter_600_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'inter Fallback';
+  src: local(Arial);
+  ascent-override: 89.7%;
+  descent-override: 22.04%;
+  line-gap-override: 0%;
+  size-adjust: 107.89%;
+}
+
+@font-face {
+  font-family: outfit;
+  src: url(/fonts/outfit_400_normal.woff2) format('woff2');
+  font-display: optional;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: outfit;
+  src: url(/fonts/outfit_500_normal.woff2) format('woff2');
+  font-display: optional;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: outfit;
+  src: url(/fonts/outfit_600_normal.woff2) format('woff2');
+  font-display: optional;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: outfit;
+  src: url(/fonts/outfit_700_normal.woff2) format('woff2');
+  font-display: optional;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'outfit Fallback';
+  src: local(Arial);
+  ascent-override: 99.94%;
+  descent-override: 25.98%;
+  line-gap-override: 0%;
+  size-adjust: 100.06%;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: local('Times New Roman');
+  ascent-override: 89.11%;
+  descent-override: 21.63%;
+  line-gap-override: 4.25%;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: tinos;
+  src: url(/fonts/tinos_400_normal.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: tinos;
+  src: url(/fonts/tinos_400_italic.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-fredoka: fredoka, 'fredoka Fallback';
+    --font-inter: inter, 'inter Fallback';
+    --font-outfit: outfit, 'outfit Fallback';
+    --font-tinos: tinos, 'tinos Fallback';
+    --font-display: var(--font-outfit), 'Outfit', sans-serif;
+
+    --background: 0 0% 99%;
+    --foreground: 340 20% 15%;
+    --muted: 340 20% 96%;
+    --muted-foreground: 340 10% 50%;
+    --border: 340 15% 90%;
+
+    --app-bg: #f5ede6;
+    --app-text: #2a0a0e;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5ede6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d3d0c1;
+  border-radius: 3px;
+}
